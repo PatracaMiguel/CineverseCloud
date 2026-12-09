@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <catalog_feed updated="2026-12-08">
-    <!-- 1. Project Hail Mary (Amazon MGM Studios) - Sci-Fi, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
     <movie id="MV-101" distributor="Amazon MGM Studios">
         <title>Project Hail Mary</title>
         <release_year>2026</release_year>
@@ -19,7 +18,6 @@
         </technical_specs>
     </movie>
 
-    <!-- 2. The Odyssey (Universal Pictures) - Fantasy/Action, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
     <movie id="MV-102" distributor="Universal Pictures">
         <title>The Odyssey</title>
         <release_year>2026</release_year>
@@ -38,7 +36,6 @@
         </technical_specs>
     </movie>
 
-    <!-- 3. Dune: Part Three (Warner Bros.) - Sci-Fi, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
     <movie id="MV-103" distributor="Warner Bros.">
         <title>Dune: Part Three</title>
         <release_year>2026</release_year>
@@ -57,7 +54,6 @@
         </technical_specs>
     </movie>
 
-    <!-- 4. Spider-Man: Brand New Day (Sony Pictures) - Sci-Fi/Action, Director SIN premio (para probar filtro XPath), rating > 7.5 -->
     <movie id="MV-104" distributor="Sony Pictures">
         <title>Spider-Man: Brand New Day</title>
         <release_year>2026</release_year>
@@ -75,7 +71,6 @@
         </technical_specs>
     </movie>
 
-    <!-- 5. Backrooms (A24) - Horror/Sci-Fi, rating <= 7.5 (para probar filtro FLWOR > 7.5) -->
     <movie id="MV-105" distributor="A24">
         <title>Backrooms</title>
         <release_year>2026</release_year>
