@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog_feed updated="2026-12-08">
+    <movie id="MV-101" distributor="Amazon MGM Studios">
+        <title>Project Hail Mary</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Adventure</genre>
+        </genres>
+        <director award="Oscar Winner">Phil Lord</director>
+        <critic_rating>8.8</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">5.1 Surround</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <movie id="MV-102" distributor="Universal Pictures">
+        <title>The Odyssey</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Fantasy</genre>
+            <genre>Action</genre>
+        </genres>
+        <director award="Oscar Winner">Christopher Nolan</director>
+        <critic_rating>9.0</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">Dolby Digital 5.1</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <movie id="MV-103" distributor="Warner Bros.">
+        <title>Dune: Part Three</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Drama</genre>
+        </genres>
+        <director award="BAFTA Winner">Denis Villeneuve</director>
+        <critic_rating>9.1</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">5.1 Surround</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <movie id="MV-104" distributor="Sony Pictures">
+        <title>Spider-Man: Brand New Day</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Action</genre>
+        </genres>
+        <director>Destin Daniel Cretton</director>
+        <critic_rating>8.1</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <movie id="MV-105" distributor="A24">
+        <title>Backrooms</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Horror</genre>
+            <genre>Mystery</genre>
+        </genres>
+        <director>Kane Parsons</director>
+        <critic_rating>7.2</critic_rating>
+        <technical_specs>
+            <resolution>1080p</resolution>
+            <audio_tracks>
+                <track lang="en-US">Stereo</track>
+                <track lang="es-MX">Stereo</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+</catalog_feed>
