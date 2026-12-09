@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog_feed updated="2026-12-08">
+    <!-- 1. Project Hail Mary (Amazon MGM Studios) - Sci-Fi, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
+    <movie id="MV-101" distributor="Amazon MGM Studios">
+        <title>Project Hail Mary</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Adventure</genre>
+        </genres>
+        <director award="Oscar Winner">Phil Lord</director>
+        <critic_rating>8.8</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">5.1 Surround</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <!-- 2. The Odyssey (Universal Pictures) - Fantasy/Action, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
+    <movie id="MV-102" distributor="Universal Pictures">
+        <title>The Odyssey</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Fantasy</genre>
+            <genre>Action</genre>
+        </genres>
+        <director award="Oscar Winner">Christopher Nolan</director>
+        <critic_rating>9.0</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">Dolby Digital 5.1</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <!-- 3. Dune: Part Three (Warner Bros.) - Sci-Fi, Director con premio, 4K-HDR + es-MX, rating > 7.5 -->
+    <movie id="MV-103" distributor="Warner Bros.">
+        <title>Dune: Part Three</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Drama</genre>
+        </genres>
+        <director award="BAFTA Winner">Denis Villeneuve</director>
+        <critic_rating>9.1</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+                <track lang="es-MX">5.1 Surround</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <!-- 4. Spider-Man: Brand New Day (Sony Pictures) - Sci-Fi/Action, Director SIN premio (para probar filtro XPath), rating > 7.5 -->
+    <movie id="MV-104" distributor="Sony Pictures">
+        <title>Spider-Man: Brand New Day</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Sci-Fi</genre>
+            <genre>Action</genre>
+        </genres>
+        <director>Destin Daniel Cretton</director>
+        <critic_rating>8.1</critic_rating>
+        <technical_specs>
+            <resolution>4K-HDR</resolution>
+            <audio_tracks>
+                <track lang="en-US">Dolby Atmos</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+
+    <!-- 5. Backrooms (A24) - Horror/Sci-Fi, rating <= 7.5 (para probar filtro FLWOR > 7.5) -->
+    <movie id="MV-105" distributor="A24">
+        <title>Backrooms</title>
+        <release_year>2026</release_year>
+        <genres>
+            <genre>Horror</genre>
+            <genre>Mystery</genre>
+        </genres>
+        <director>Kane Parsons</director>
+        <critic_rating>7.2</critic_rating>
+        <technical_specs>
+            <resolution>1080p</resolution>
+            <audio_tracks>
+                <track lang="en-US">Stereo</track>
+                <track lang="es-MX">Stereo</track>
+            </audio_tracks>
+        </technical_specs>
+    </movie>
+</catalog_feed>
