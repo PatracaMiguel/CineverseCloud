@@ -4,14 +4,16 @@
 
 La colección `playback_sessions` recibe un volumen masivo y continuo de eventos de telemetría (escrituras constantes por segundo desde múltiples países). Se evalúan dos estrategias de fragmentación horizontal (*Sharding*):
 
-| Criterio de Evaluación | Candidata A: Clave Monótona (`{ timestamp: 1 }` o `{ _id: 1 }`) | Candidata B: Clave Compuesta Zonal (`{ country: 1, user_id: "hashed" }`) |
+| Criterio de Evaluación | Candidata A: Clave Monótona (`{ timestamp: 1 }` o `{ _id: 1 }`) | Candidata B: Clave Compuesta (`{ country: 1, user_id: "hashed" }`) |
 | :--- | :--- | :--- |
-| **Distribución de Escrituras** | **Deficiente (Cuello de botella / Hotspot).** Como los valores crecen de forma secuencial en el tiempo, el enrutador (`mongos`) dirige el 100% de las nuevas inserciones al último *chunk* ubicado en un único *shard*, saturando su disco y CPU. | **Óptima y balanceada.** El prefijo `country` agrupa por región y el componente `hashed` sobre `user_id` dispersa las escrituras de manera uniforme entre todos los *shards* asignados a esa zona. |
-| **Aislamiento de Consultas** | Obliga a ejecutar operaciones *scatter-gather* (consultar todos los *shards* del clúster) cuando se filtran sesiones por usuario o país. | Permite *targeted queries* (consultas dirigidas a un solo *shard* o zona) al filtrar por `country` y `user_id`. |
-| **Escalabilidad Horizontal** | Agregar más *shards* no alivia la carga de escritura inmediata porque el tráfico sigue concentrándose en el rango superior activo. | Agregar nuevos *shards* redistribuye los rangos *hash* y multiplica linealmente la capacidad de ingesta concurrente. |
+| **Distribución de Escrituras** | **Riesgo de hotspot.** Las nuevas claves caen en el rango superior activo, lo que puede concentrar escrituras en un *shard*. | El valor hash de `user_id` evita que los usuarios queden ordenados en un rango creciente. La distribución real depende de la cardinalidad y actividad de los usuarios y del balanceo de chunks; no garantiza uniformidad absoluta. |
+| **Aislamiento de Consultas** | No es adecuada para consultas por usuario o país: pueden requerir *scatter-gather*. | Incluir `country` y `user_id` permite al enrutador acotar la búsqueda a la combinación correspondiente. Filtrar solo por `country` puede abarcar varios chunks o *shards*. |
+| **Escalabilidad Horizontal** | Añadir *shards* no elimina el punto de escritura sobre el rango superior activo. | El hash puede repartir usuarios entre chunks y facilitar su redistribución al añadir *shards*. El aumento de capacidad depende del patrón de carga y no es necesariamente lineal. |
 
 ### Justificación de la Elección
-Se selecciona la clave compuesta zonal **`{ country: 1, user_id: "hashed" }`**. Al combinar un campo de baja cardinalidad con localidad geográfica (`country`) y un índice *hash* de alta cardinalidad (`user_id: "hashed"`), se eliminan los *hotspots* de escritura propios de las claves monótonas y se habilita el enrutamiento por zonas (*Zone Sharding*), manteniendo los datos de telemetría cerca de cada región sin sacrificar el paralelismo de inserción.
+Se propone la clave compuesta **`{ country: 1, user_id: "hashed" }`** porque combina el país con una dispersión hash por usuario y evita el patrón de crecimiento monotónico de `timestamp` o `_id`. Así, las sesiones de distintos usuarios de un mismo país pueden distribuirse entre varios chunks, mientras que las consultas que incluyan ambos campos pueden dirigirse con más precisión. Consultas solo por país pueden alcanzar varios chunks, y usuarios con volúmenes muy desiguales pueden producir una distribución desequilibrada; por ello, esta clave reduce el riesgo de hotspot, pero no garantiza una distribución perfectamente uniforme.
+
+La clave por sí sola no configura *Zone Sharding* ni garantiza que los datos residan cerca de cada región. Para aplicar zonas se deben definir explícitamente rangos y asignarlos a *shards*. La elección también presupone una versión de MongoDB que admita claves compuestas con un campo hash.
 
 ---
 
