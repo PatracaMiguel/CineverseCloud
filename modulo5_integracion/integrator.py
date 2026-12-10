@@ -4,9 +4,9 @@ from pymongo import MongoClient
 from neo4j import GraphDatabase
 
 MONGO_URI = "mongodb://localhost:27017/"
-NEO4J_URI = "bolt://localhost:7687"
+NEO4J_URI = "neo4j://127.0.0.1:7687"
 NEO4J_USER = "neo4j"
-NEO4J_PASSWORD = "tu_password"
+NEO4J_PASSWORD ="@"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 XML_PATH = os.path.join(BASE_DIR, "..", "modulo1_xml", "syndication_feed.xml")
@@ -81,7 +81,7 @@ def sincronizar_y_recomendar_neo4j(pelicula, director):
         )
         return [record.data() for record in resultado]
 
-    with driver.session() as session:
+    with driver.session(database="cineversegraph") as session:
         recomendaciones = session.execute_write(flujo_grafo)
 
     driver.close()
@@ -89,7 +89,7 @@ def sincronizar_y_recomendar_neo4j(pelicula, director):
 
 
 def main():
-    print("=== INICIANDO FLUJO END-TO-END CINEVERSE CLOUD ===\n")
+    print("Iniciando flujo end-to-end cineversecloud \n")
 
     pelicula, director = leer_pelicula_xml(XML_PATH, "MV-102")
     print(f"[1/4 XML] Película leída: '{pelicula['title']}' ({pelicula['release_year']}) - Dir. {director}")

@@ -1,0 +1,66 @@
+{
+  "executionSuccess": true,
+  "nReturned": 0,
+  "executionTimeMillis": 12,
+  "executionTimeMicros": 12041,
+  "totalKeysExamined": 0,
+  "totalDocsExamined": 0,
+  "executionStages": {
+    "isCached": false,
+    "stage": "FETCH",
+    "nReturned": 0,
+    "executionTimeMillisEstimate": 0,
+    "works": 1,
+    "advanced": 0,
+    "needTime": 0,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "nss": "cineverse_db.playback_logs",
+    "docsExamined": 0,
+    "alreadyHasObj": 0,
+    "inputStage": {
+      "stage": "IXSCAN",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 0,
+      "works": 1,
+      "advanced": 0,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "cineverse_db.playback_logs",
+      "keyPattern": {
+        "user_id": 1,
+        "device": 1
+      },
+      "indexName": "user_id_1_device_1",
+      "isMultiKey": false,
+      "multiKeyPaths": {
+        "user_id": [],
+        "device": []
+      },
+      "isUnique": false,
+      "isSparse": false,
+      "isPartial": false,
+      "indexVersion": 2,
+      "direction": "forward",
+      "indexBounds": {
+        "user_id": [
+          "[\"USR-01\", \"USR-01\"]"
+        ],
+        "device": [
+          "[\"Smart TV\", \"Smart TV\"]"
+        ]
+      },
+      "keysExamined": 0,
+      "seeks": 1,
+      "dupsTested": 0,
+      "dupsDropped": 0,
+      "peakTrackedMemBytes": 0
+    }
+  },
+  "allPlansExecution": []
+}
